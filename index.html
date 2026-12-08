@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Bahasa Indonesia Kelas 9 - Gaya Bahasa (Majas) | SMPN 1 Kelumpang Barat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan edukatif modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Edukasi & Game -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            800: '#312e81',
+                            900: '#1e1b4b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Gaya Khusus Layar PID & Animasi Game */
+        body {
+            background-color: #f1f5f9;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, textarea {
+            user-select: text;
+        }
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Efek Tombol 3D Ramah Sentuh PID */
+        .btn-3d {
+            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+        /* Animasi Mengambang & Muncul */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Gaya Cetak Laporan Hasil Belajar */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-report, #printable-report * {
+                visibility: visible;
+            }
+            #printable-report {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- NOTIFIKASI TOAST PENGGANTI ALERT -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: LOGIN SISWA                                                -->
+    <!-- ===================================================================== -->
+    <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-brand-900 via-brand-800 to-indigo-950 relative overflow-hidden">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl"></div>
+
+        <div class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-white/20 animate-pop relative z-10">
+            <!-- Panel Kiri: Branding Sekolah & Mata Pelajaran -->
+            <div class="lg:col-span-5 bg-gradient-to-b from-brand-700 to-brand-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/30 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
+                        <i class="fa-solid fa-chalkboard-user"></i> Media Pembelajaran Interaktif
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-3">
+                        Gaya Bahasa <span class="text-amber-400">(Majas)</span>
+                    </h1>
+                    <p class="text-indigo-200 text-sm sm:text-base leading-relaxed">
+                        Bahasa Indonesia • Kelas IX (Sembilan) • Semester 1
+                    </p>
+                </div>
+
+                <!-- Ilustrasi SVG Buku & Pena -->
+                <div class="my-6 flex justify-center animate-float relative z-10">
+                    <svg class="w-40 h-40 drop-shadow-xl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="88" fill="#4338ca" fill-opacity="0.45"/>
+                        <rect x="42" y="55" width="116" height="88" rx="14" fill="#F8FAFC"/>
+                        <path d="M100 55V143" stroke="#CBD5E1" stroke-width="4"/>
+                        <rect x="54" y="72" width="34" height="6" rx="3" fill="#6366F1"/>
+                        <rect x="54" y="86" width="30" height="5" rx="2.5" fill="#94A3B8"/>
+                        <rect x="54" y="98" width="34" height="5" rx="2.5" fill="#94A3B8"/>
+                        <rect x="112" y="72" width="34" height="6" rx="3" fill="#F59E0B"/>
+                        <rect x="112" y="86" width="28" height="5" rx="2.5" fill="#94A3B8"/>
+                        <rect x="112" y="98" width="34" height="5" rx="2.5" fill="#94A3B8"/>
+                        <!-- Pena Emas -->
+                        <path d="M138 34L162 58L114 106L86 110L90 82L138 34Z" fill="#FBBF24" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M130 42L154 66" stroke="#FEF3C7" stroke-width="4"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 border-t border-white/15 pt-4 text-xs sm:text-sm text-indigo-100 space-y-1">
+                    <p class="font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-school text-amber-400"></i> SMP Negeri 1 Kelumpang Barat
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie text-amber-400"></i> Guru: Muzakkir Munzir
+                    </p>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Formulir Masuk Siswa -->
+            <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+                <div class="mb-6">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Selamat Datang, Siswa Hebat!</h2>
+                    <p class="text-slate-500 mt-1 text-sm sm:text-base">Silakan masukkan identitasmu terlebih dahulu sebelum memulai pembelajaran di layar interaktif.</p>
+                </div>
+
+                <form id="login-form" class="space-y-5" novalidate>
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-2">
+                            <i class="fa-solid fa-user text-brand-600 mr-1.5"></i> Nama Lengkap Siswa
+                        </label>
+                        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" required
+                            class="w-full px-4 py-3.5 text-base sm:text-lg rounded-2xl border-2 border-slate-200 focus:border-brand-600 focus:ring-4 focus:ring-brand-500/15 outline-none transition bg-slate-50 focus:bg-white font-medium">
+                    </div>
+
+                    <div>
+                        <label for="student-absent" class="block text-sm font-bold text-slate-700 mb-2">
+                            <i class="fa-solid fa-list-ol text-brand-600 mr-1.5"></i> Nomor Absen
+                        </label>
+                        <input type="number" id="student-absent" min="1" max="50" placeholder="Contoh: 12" required
+                            class="w-full px-4 py-3.5 text-base sm:text-lg rounded-2xl border-2 border-slate-200 focus:border-brand-600 focus:ring-4 focus:ring-brand-500/15 outline-none transition bg-slate-50 focus:bg-white font-medium">
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-amber-600 text-base mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">Catatan Pembelajaran:</span> Materi disusun sesuai kurikulum Bahasa Indonesia Kelas IX Semester 1 (Majas Perbandingan, Pertentangan, Sindiran, dan Penegasan). Gunakan layar sentuh atau tetikus untuk berinteraksi.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 text-white font-display text-lg sm:text-xl font-bold rounded-2xl btn-3d flex items-center justify-center gap-3 cursor-pointer">
+                        <span>Mulai Belajar Sekarang</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- APLIKASI UTAMA (SETELAH LOGIN)                                        -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden flex-col min-h-screen">
+        
+        <!-- TOP HEADER / NAVBAR PID -->
+        <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-40 border-b border-indigo-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <!-- Kiri: Judul MPI -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400 text-brand-950 flex items-center justify-center font-display font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-base sm:text-lg leading-tight tracking-wide">
+                            MPI GAYA BAHASA <span class="text-amber-400">(MAJAS)</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-indigo-200">Bahasa Indonesia Kelas IX • SMPN 1 Kelumpang Barat</p>
+                    </div>
+                </div>
+
+                <!-- Kanan: Profil Siswa, Poin, Suara, Keluar -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <!-- Badge Poin Total -->
+                    <div class="bg-indigo-950/80 border border-indigo-700 px-3.5 py-2 rounded-2xl flex items-center gap-2" title="Total Poin Aktivitas">
+                        <i class="fa-solid fa-star text-amber-400 animate-pulse"></i>
+                        <span class="text-xs sm:text-sm font-bold text-amber-300"><span id="header-points">0</span> Poin</span>
+                    </div>
+
+                    <!-- Profil Siswa -->
+                    <div class="bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-2xl flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-amber-400 text-brand-950 font-bold flex items-center justify-center text-sm" id="header-avatar">
+                            S
+                        </div>
+                        <div class="leading-tight">
+                            <p class="text-xs sm:text-sm font-bold text-white truncate max-w-[130px] sm:max-w-[180px]" id="header-student-name">Nama Siswa</p>
+                            <p class="text-[11px] text-indigo-200">No. Absen: <span class="font-bold text-amber-300" id="header-student-absent">-</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Audio -->
+                    <button id="btn-toggle-sound" onclick="toggleSound()" class="p-2.5 rounded-2xl bg-indigo-800 hover:bg-indigo-700 text-white border border-indigo-600 transition cursor-pointer" title="Suara Efek">
+                        <i id="sound-icon" class="fa-solid fa-volume-high text-base"></i>
+                    </button>
+
+                    <!-- Tombol Ganti Siswa / Keluar -->
+                    <button onclick="logoutStudent()" class="px-3.5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer shadow">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Ganti Siswa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MENU NAVIGASI UTAMA (RAMAH SENTUH PID) -->
+            <nav class="bg-brand-800/90 border-t border-indigo-700/70 overflow-x-auto">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-start md:justify-center gap-2 min-w-max">
+                    <button onclick="switchTab('identitas')" data-tab="identitas" class="nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-amber-400 text-brand-950 shadow">
+                        <i class="fa-solid fa-id-card"></i> 1. Identitas
+                    </button>
+                    <button onclick="switchTab('materi')" data-tab="materi" class="nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-indigo-100 hover:bg-indigo-700/60">
+                        <i class="fa-solid fa-book-open"></i> 2. Materi Majas
+                    </button>
+                    <button onclick="switchTab('game')" data-tab="game" class="nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-indigo-100 hover:bg-indigo-700/60">
+                        <i class="fa-solid fa-gamepad"></i> 3. Game Edukasi (1P/2P)
+                    </button>
+                    <button onclick="switchTab('latihan')" data-tab="latihan" class="nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-indigo-100 hover:bg-indigo-700/60">
+                        <i class="fa-solid fa-pen-to-square"></i> 4. Soal Latihan
+                    </button>
+                    <button onclick="switchTab('refleksi')" data-tab="refleksi" class="nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-indigo-100 hover:bg-indigo-700/60">
+                        <i class="fa-solid fa-seedling"></i> 5. Refleksi & Laporan
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- KONTEN UTAMA DINAMIS -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+            <!-- ============================================================= -->
+            <!-- TAB 1: HALAMAN IDENTITAS                                      -->
+            <!-- ============================================================= -->
+            <div id="tab-identitas" class="tab-content animate-pop space-y-6">
+                <!-- Banner Utama Identitas -->
+                <div class="bg-gradient-to-r from-brand-700 via-brand-800 to-indigo-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-2xl">
+                            <span class="inline-block bg-amber-400 text-brand-950 font-extrabold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+                                Identitas Media Pembelajaran
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-4xl font-bold">
+                                Mengenal Keindahan Gaya Bahasa (Majas) dalam Karya Sastra & Teks
+                            </h2>
+                            <p class="text-indigo-200 text-sm sm:text-base">
+                                Disusun untuk mendukung pembelajaran interaktif berbasis Papan Interaktif Digital (PID) di SMP Negeri 1 Kelumpang Barat.
+                            </p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-3xl flex items-center gap-4 shrink-0">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-brand-950 flex items-center justify-center text-3xl shadow-lg">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Guru Pengampu</p>
+                                <p class="font-display text-xl font-bold text-white">Muzakkir Munzir</p>
+                                <p class="text-xs text-indigo-200">Guru Mata Pelajaran Bahasa Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Informasi Kurikulum & Identitas Sekolah -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kartu Identitas Satuan Pendidikan -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-4">
+                        <h3 class="font-display text-xl font-bold text-brand-800 flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-school text-amber-500"></i> Informasi Mata Pelajaran
+                        </h3>
+                        <ul class="space-y-3.5 text-sm sm:text-base">
+                            <li class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl">
+                                <span class="text-slate-500 font-medium">Satuan Pendidikan</span>
+                                <span class="font-bold text-slate-800 text-right">SMP Negeri 1 Kelumpang Barat</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl">
+                                <span class="text-slate-500 font-medium">Mata Pelajaran</span>
+                                <span class="font-bold text-brand-700">Bahasa Indonesia</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl">
+                                <span class="text-slate-500 font-medium">Kelas / Semester</span>
+                                <span class="font-bold text-slate-800">IX (Sembilan) / Semester 1</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl">
+                                <span class="text-slate-500 font-medium">Materi Pokok</span>
+                                <span class="font-bold text-amber-600">Gaya Bahasa (Majas)</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-indigo-50 border border-indigo-100 p-3 rounded-2xl">
+                                <span class="text-indigo-700 font-medium">Guru Pengampu</span>
+                                <span class="font-extrabold text-indigo-900">Muzakkir Munzir</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kartu Capaian & Tujuan Pembelajaran -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <h3 class="font-display text-xl font-bold text-brand-800 flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                                <i class="fa-solid fa-bullseye text-rose-500"></i> Capaian & Tujuan Pembelajaran
+                            </h3>
+                            <div class="bg-brand-50/70 border border-brand-100 p-4 rounded-2xl">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 mb-1">Capaian Pembelajaran (Fase D - Kelas IX)</p>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Peserta didik mampu memahami, menganalisis, dan mengevaluasi makna tersurat maupun tersirat (makna kias/konotatif) dalam teks sastra (puisi, cerpen, novel) dan nonsastra, serta mampu menggunakan gaya bahasa (majas) secara kreatif dan santun dalam berkomunikasi.
+                                </p>
+                            </div>
+                            <div class="space-y-2.5">
+                                <p class="text-sm font-bold text-slate-800">Setelah mengikuti pembelajaran ini, siswa diharapkan mampu:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                    <div class="flex items-start gap-2.5 bg-emerald-50/80 border border-emerald-100 p-3 rounded-2xl">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span class="text-slate-700">Menjelaskan pengertian gaya bahasa (majas) dan fungsinya dalam memperindah kalimat.</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-emerald-50/80 border border-emerald-100 p-3 rounded-2xl">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span class="text-slate-700">Mengklasifikasikan 4 kelompok besar majas: Perbandingan, Pertentangan, Sindiran, dan Penegasan.</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-emerald-50/80 border border-emerald-100 p-3 rounded-2xl">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span class="text-slate-700">Mengidentifikasi jenis majas dan menafsirkan makna kias pada kutipan kalimat atau teks.</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 bg-emerald-50/80 border border-emerald-100 p-3 rounded-2xl">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                        <span class="text-slate-700">Menyusun kalimat bermajas yang ekspresif, estetis, dan santun sesuai konteks.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button onclick="switchTab('materi')" class="px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-display font-bold rounded-2xl btn-3d flex items-center gap-2 cursor-pointer">
+                                <span>Lanjut ke Materi Majas</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- TAB 2: HALAMAN MATERI INTERAKTIF                              -->
+            <!-- ============================================================= -->
+            <div id="tab-materi" class="tab-content hidden animate-pop space-y-6">
+                <!-- Pengantar Konsep Majas -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-md border border-slate-200/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 bg-indigo-100 text-brand-700 px-3 py-1 rounded-full text-xs font-extrabold">
+                            <i class="fa-solid fa-sparkles"></i> KONSEP DASAR GAYA BAHASA
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Apa itu Gaya Bahasa (Majas)?</h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            <strong>Majas</strong> adalah cara melukiskan sesuatu dengan jalan menyamakannya dengan sesuatu yang lain atau menggunakan bahasa kiasan (konotatif) untuk menciptakan efek estetis, imajinatif, dan memperkuat kesan emosional bagi pembaca atau pendengar.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 max-w-sm shrink-0">
+                        <p class="font-bold flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Petunjuk Belajar PID:
+                        </p>
+                        <p>Pilih kategori majas di bawah ini, ketuk setiap kartu untuk melihat contoh kontekstual, lalu kerjakan <strong>Cek Pemahaman Cepat</strong>!</p>
+                    </div>
+                </div>
+
+                <!-- Filter Kategori Majas -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="majas-category-tabs">
+                    <button onclick="selectMajasCategory('perbandingan')" data-cat="perbandingan" class="cat-btn p-4 rounded-3xl border-2 border-indigo-600 bg-indigo-600 text-white font-display font-bold text-base sm:text-lg shadow-md flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>1. Perbandingan</span>
+                    </button>
+                    <button onclick="selectMajasCategory('pertentangan')" data-cat="pertentangan" class="cat-btn p-4 rounded-3xl border-2 border-slate-200 bg-white text-slate-700 hover:border-rose-400 font-display font-bold text-base sm:text-lg shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-arrows-left-right-to-line text-rose-500"></i>
+                        <span>2. Pertentangan</span>
+                    </button>
+                    <button onclick="selectMajasCategory('sindiran')" data-cat="sindiran" class="cat-btn p-4 rounded-3xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 font-display font-bold text-base sm:text-lg shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-comment-dots text-amber-500"></i>
+                        <span>3. Sindiran</span>
+                    </button>
+                    <button onclick="selectMajasCategory('penegasan')" data-cat="penegasan" class="cat-btn p-4 rounded-3xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 font-display font-bold text-base sm:text-lg shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-bullhorn text-emerald-500"></i>
+                        <span>4. Penegasan</span>
+                    </button>
+                </div>
+
+                <!-- Kontainer Kartu Materi per Kategori -->
+                <div id="majas-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Diisi secara dinamis melalui JavaScript -->
+                </div>
+
+                <!-- Mini Kuis Cek Pemahaman Cepat per Kategori -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-700">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4 mb-5">
+                        <div>
+                            <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Cek Pemahaman Cepat</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold mt-2" id="mini-quiz-title">Uji Pemahaman: Majas Perbandingan</h3>
+                        </div>
+                        <span class="text-xs sm:text-sm text-amber-300 font-semibold bg-white/10 px-3.5 py-2 rounded-2xl">
+                            <i class="fa-solid fa-coins mr-1"></i> +15 Poin per jawaban benar
+                        </span>
+                    </div>
+                    <div id="mini-quiz-body" class="space-y-4">
+                        <!-- Diisi secara dinamis -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- TAB 3: HALAMAN GAME EDUKASI (MODE 1P & 2P SPLIT-SCREEN PID)   -->
+            <!-- ============================================================= -->
+            <div id="tab-game" class="tab-content hidden animate-pop space-y-6">
+                
+                <!-- MENU PEMILIHAN MODE & JENIS GAME -->
+                <div id="game-lobby" class="space-y-6">
+                    <div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-brand-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                            <div class="space-y-2">
+                                <span class="bg-amber-400 text-brand-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase">Arena Bermain Interaktif PID</span>
+                                <h2 class="font-display text-2xl sm:text-4xl font-bold">Game Edukasi Gaya Bahasa</h2>
+                                <p class="text-indigo-200 text-sm sm:text-base max-w-2xl">
+                                    Asah ketangkasanmu mengenali majas! Pilih mode <strong>1 Pemain (Solo)</strong> atau tantang teman sebangkumu di layar sentuh PID dalam mode <strong>2 Pemain (Duel Layar Terbagi)</strong>.
+                                </p>
+                            </div>
+
+                            <!-- Pemilih Mode 1P atau 2P -->
+                            <div class="bg-white/10 backdrop-blur-md p-2 rounded-3xl border border-white/20 flex items-center gap-2 shrink-0">
+                                <button onclick="setGamePlayers(1)" id="btn-mode-1p" class="px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-amber-400 text-brand-950 shadow-lg">
+                                    <i class="fa-solid fa-user"></i> 1 Pemain (Solo)
+                                </button>
+                                <button onclick="setGamePlayers(2)" id="btn-mode-2p" class="px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-white hover:bg-white/10">
+                                    <i class="fa-solid fa-users"></i> 2 Pemain (Duel PID)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pengaturan Nama Pemain 2 (Muncul jika 2P dipilih) -->
+                        <div id="player2-setup" class="hidden mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 animate-pop">
+                            <div class="bg-blue-600/30 border border-blue-400/40 p-3.5 rounded-2xl flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-blue-500 text-white font-display font-bold flex items-center justify-center shrink-0">P1</span>
+                                <div class="flex-1">
+                                    <label class="text-[11px] uppercase font-bold text-blue-200 block">Pemain 1 (Sisi Kiri Layar)</label>
+                                    <input type="text" id="p1-name-input" class="w-full bg-white/95 text-slate-900 font-bold px-3 py-1.5 rounded-xl text-sm mt-1 outline-none" value="Pemain 1">
+                                </div>
+                            </div>
+                            <div class="bg-rose-600/30 border border-rose-400/40 p-3.5 rounded-2xl flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-rose-500 text-white font-display font-bold flex items-center justify-center shrink-0">P2</span>
+                                <div class="flex-1">
+                                    <label class="text-[11px] uppercase font-bold text-rose-200 block">Pemain 2 (Sisi Kanan Layar)</label>
+                                    <input type="text" id="p2-name-input" class="w-full bg-white/95 text-slate-900 font-bold px-3 py-1.5 rounded-xl text-sm mt-1 outline-none" value="Pemain 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Pilihan 3 Mini-Game -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Game 1: Adu Cepat Majas -->
+                        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-200 hover:border-blue-500 transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Kecepatan & Ketepatan</span>
+                                <h3 class="font-display text-2xl font-bold text-slate-800 mt-2">1. Adu Cepat Majas</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Sebuah kalimat bermajas muncul di layar. Sentuh tombol jenis majas yang paling tepat secepat kilat sebelum lawan mendahuluimu!
+                                </p>
+                            </div>
+                            <button onclick="startMiniGame('adu-cepat')" class="mt-6 w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-lg rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mainkan Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Game 2: Tebak Gambar Bermajas -->
+                        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-200 hover:border-amber-500 transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-images"></i>
+                                </div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Visual & Imajinasi</span>
+                                <h3 class="font-display text-2xl font-bold text-slate-800 mt-2">2. Pilihan Gambar Kias</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Perhatikan kutipan kalimat bermajas yang diberikan, lalu pilih kartu ilustrasi gambar yang paling tepat menggambarkan kiasan tersebut!
+                                </p>
+                            </div>
+                            <button onclick="startMiniGame('pilihan-gambar')" class="mt-6 w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-bold text-lg rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mainkan Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Game 3: Susun Puzzle Kalimat Bermajas -->
+                        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-200 hover:border-emerald-500 transition flex flex-col justify-between group">
+                            <div>
+                                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-puzzle-piece"></i>
+                                </div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Rangkai Kata Estetis</span>
+                                <h3 class="font-display text-2xl font-bold text-slate-800 mt-2">3. Susun Puzzle Majas</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Potongan kata-kata indah teracak! Susun kepingan puzzle kata menjadi kalimat bermajas yang utuh dan padu sesuai petunjuk.
+                                </p>
+                            </div>
+                            <button onclick="startMiniGame('susun-puzzle')" class="mt-6 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-lg rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mainkan Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARENA GAME AKTIF (DINAMIS UNTUK 1P MAUPUN 2P SPLIT-SCREEN) -->
+                <div id="game-arena" class="hidden bg-white rounded-3xl shadow-2xl border-2 border-slate-200 overflow-hidden animate-pop">
+                    <!-- Header Arena Game -->
+                    <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="exitMiniGame()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Game
+                            </button>
+                            <h3 id="arena-game-title" class="font-display text-lg sm:text-xl font-bold text-amber-400">Judul Game</h3>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="bg-white/10 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                                Ronde: <span id="arena-round" class="text-amber-300">1 / 5</span>
+                            </span>
+                            <span id="arena-timer-badge" class="bg-rose-600 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock"></i> <span id="arena-timer">15</span>d
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kontainer Papan Permainan -->
+                    <div id="arena-board" class="p-4 sm:p-6 min-h-[440px] flex flex-col justify-between bg-slate-50">
+                        <!-- Konten game dirender di sini -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- TAB 4: HALAMAN SOAL LATIHAN (10 PG + 5 ISIAN)                  -->
+            <!-- ============================================================= -->
+            <div id="tab-latihan" class="tab-content hidden animate-pop space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-brand-100 text-brand-700 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Evaluasi Kompetensi Siswa</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Soal Latihan Gaya Bahasa (Majas)</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">
+                            Kerjakan <strong>10 soal Pilihan Ganda</strong> dan <strong>5 soal Isian Singkat</strong> di bawah ini dengan cermat. Nilai akan terhitung otomatis!
+                        </p>
+                    </div>
+                    <div id="quiz-score-banner" class="hidden bg-emerald-50 border-2 border-emerald-400 px-5 py-3 rounded-2xl text-center shrink-0">
+                        <p class="text-xs font-bold text-emerald-700 uppercase">Nilai Akhir Latihan</p>
+                        <p class="font-display text-3xl font-extrabold text-emerald-600"><span id="quiz-final-score">0</span> / 100</p>
+                    </div>
+                </div>
+
+                <!-- BAGIAN A: 10 SOAL PILIHAN GANDA -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-800 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-brand-600 text-white text-base flex items-center justify-center">A</span>
+                            Pilihan Ganda (10 Soal)
+                        </h3>
+                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">Bobot: 60 Poin</span>
+                    </div>
+
+                    <div id="pg-questions-container" class="space-y-6">
+                        <!-- 10 Soal PG dirender JS -->
+                    </div>
+                </div>
+
+                <!-- BAGIAN B: 5 SOAL ISIAN SINGKAT -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-700 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 text-base flex items-center justify-center">B</span>
+                            Isian Singkat (5 Soal)
+                        </h3>
+                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">Bobot: 40 Poin</span>
+                    </div>
+                    <p class="text-sm text-slate-600 bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
+                        <i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i> Tuliskan nama jenis majas yang tepat (contoh: <em>Personifikasi</em>, <em>Hiperbola</em>, <em>Metafora</em>, <em>Ironi</em>, <em>Litotes</em>, dll.) pada kotak jawaban yang tersedia.
+                    </p>
+
+                    <div id="isian-questions-container" class="space-y-5">
+                        <!-- 5 Soal Isian dirender JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Submit & Reset Latihan -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2 pb-6">
+                    <button id="btn-submit-latihan" onclick="submitLatihan()" class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display text-lg sm:text-xl font-bold rounded-2xl btn-3d flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-check-double"></i> Periksa & Kirim Jawaban
+                    </button>
+                    <button id="btn-reset-latihan" onclick="resetLatihan()" class="hidden px-6 py-4 bg-slate-700 hover:bg-slate-800 text-white font-display text-lg font-bold rounded-2xl btn-3d flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i> Kerjakan Ulang
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- TAB 5: HALAMAN REFLEKSI & LAPORAN BELAJAR                     -->
+            <!-- ============================================================= -->
+            <div id="tab-refleksi" class="tab-content hidden animate-pop space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kolom Kiri: Formulir Refleksi Siswa -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 space-y-6">
+                        <div>
+                            <span class="bg-emerald-100 text-emerald-700 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Refleksi Diri</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Bagaimana Pengalaman Belajarmu?</h2>
+                            <p class="text-slate-600 text-sm mt-1">Isi refleksi berikut dengan jujur untuk mengetahui sejauh mana penguasaanmu terhadap materi Gaya Bahasa (Majas).</p>
+                        </div>
+
+                        <!-- 1. Pemilih Emosi / Tingkat Pemahaman -->
+                        <div class="space-y-2.5">
+                            <label class="block text-sm font-bold text-slate-800">1. Bagaimana tingkat pemahamanmu tentang materi Majas hari ini?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="selectMood('Sangat Paham & Senang 😄')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 text-center transition cursor-pointer bg-slate-50">
+                                    <div class="text-3xl mb-1">😄</div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-700">Sangat Paham</div>
+                                </button>
+                                <button type="button" onclick="selectMood('Cukup Paham 🙂')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 text-center transition cursor-pointer bg-slate-50">
+                                    <div class="text-3xl mb-1">🙂</div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-700">Cukup Paham</div>
+                                </button>
+                                <button type="button" onclick="selectMood('Perlu Belajar Lagi 🤔')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-rose-500 text-center transition cursor-pointer bg-slate-50">
+                                    <div class="text-3xl mb-1">🤔</div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-700">Perlu Belajar Lagi</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Checklist Pencapaian Diri -->
+                        <div class="space-y-2.5">
+                            <label class="block text-sm font-bold text-slate-800">2. Beri tanda centang pada hal-hal yang sudah kamu kuasai:</label>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-indigo-50/50">
+                                    <input type="checkbox" class="ref-check w-5 h-5 accent-brand-600 rounded" value="Membedakan majas perbandingan (Personifikasi, Metafora, Simile)">
+                                    <span>Saya dapat membedakan majas perbandingan (Personifikasi, Metafora, Simile).</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-indigo-50/50">
+                                    <input type="checkbox" class="ref-check w-5 h-5 accent-brand-600 rounded" value="Mengenali majas pertentangan (Hiperbola, Litotes, Paradoks)">
+                                    <span>Saya dapat mengenali majas pertentangan (Hiperbola, Litotes, Paradoks).</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-indigo-50/50">
+                                    <input type="checkbox" class="ref-check w-5 h-5 accent-brand-600 rounded" value="Memahami majas sindiran & penegasan serta penggunaannya secara santun">
+                                    <span>Saya memahami majas sindiran & penegasan serta penggunaannya secara santun.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. Pertanyaan Terbuka & Kreasi Kalimat Bermajas -->
+                        <div class="space-y-4">
+                            <div>
+                                <label for="ref-favorite" class="block text-sm font-bold text-slate-800 mb-1.5">3. Jenis majas apa yang paling kamu sukai dan mengapa?</label>
+                                <textarea id="ref-favorite" rows="2" placeholder="Contoh: Saya menyukai majas personifikasi karena membuat benda mati seolah hidup seperti manusia..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-600 outline-none text-sm bg-slate-50 focus:bg-white"></textarea>
+                            </div>
+                            <div>
+                                <label for="ref-creation" class="block text-sm font-bold text-slate-800 mb-1.5">4. Tuliskan 1 contoh kalimat bermajas hasil karyamu sendiri!</label>
+                                <textarea id="ref-creation" rows="2" placeholder="Contoh: Ombak di pantai Kelumpang Barat berlarian mengejar langkah kakiku..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-600 outline-none text-sm bg-slate-50 focus:bg-white"></textarea>
+                            </div>
+                        </div>
+
+                        <button onclick="saveReflection()" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-display text-lg font-bold rounded-2xl btn-3d flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Refleksi ke Laporan
+                        </button>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu Laporan Hasil Belajar (Siap Cetak / Tunjukkan ke Guru) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="printable-report" class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg border-2 border-indigo-200 space-y-5">
+                            <div class="border-b-2 border-slate-200 pb-4 text-center">
+                                <p class="text-xs font-extrabold uppercase tracking-widest text-brand-700">SMP Negeri 1 Kelumpang Barat</p>
+                                <h3 class="font-display text-xl font-bold text-slate-900 mt-0.5">LAPORAN HASIL BELAJAR MPI</h3>
+                                <p class="text-xs text-slate-500">Bahasa Indonesia Kelas IX Semester 1 • Materi: Gaya Bahasa (Majas)</p>
+                            </div>
+
+                            <!-- Identitas Siswa pada Laporan -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm space-y-1.5">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Nama Siswa:</span>
+                                    <span class="font-bold text-slate-900" id="rep-name">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Nomor Absen:</span>
+                                    <span class="font-bold text-slate-900" id="rep-absent">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Guru Pengampu:</span>
+                                    <span class="font-bold text-brand-700">Muzakkir Munzir</span>
+                                </div>
+                            </div>
+
+                            <!-- Ringkasan Skor -->
+                            <div class="grid grid-cols-3 gap-2.5 text-center">
+                                <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-2xl">
+                                    <p class="text-[11px] font-bold text-indigo-600 uppercase">Poin Aktivitas</p>
+                                    <p class="font-display text-2xl font-extrabold text-indigo-900" id="rep-points">0</p>
+                                </div>
+                                <div class="bg-amber-50 border border-amber-100 p-3 rounded-2xl">
+                                    <p class="text-[11px] font-bold text-amber-700 uppercase">Skor Game</p>
+                                    <p class="font-display text-2xl font-extrabold text-amber-900" id="rep-game-score">0</p>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-100 p-3 rounded-2xl">
+                                    <p class="text-[11px] font-bold text-emerald-700 uppercase">Nilai Latihan</p>
+                                    <p class="font-display text-2xl font-extrabold text-emerald-900" id="rep-quiz-score">-</p>
+                                </div>
+                            </div>
+
+                            <!-- Hasil Refleksi Tersimpan -->
+                            <div class="space-y-2.5 text-xs sm:text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <p class="font-bold text-slate-800 border-b border-slate-200 pb-1.5">Catatan Refleksi Siswa:</p>
+                                <p><span class="text-slate-500">Pemahaman:</span> <strong id="rep-mood" class="text-brand-700">Belum dipilih</strong></p>
+                                <p><span class="text-slate-500">Majas Favorit:</span> <span id="rep-fav" class="italic text-slate-700">-</span></p>
+                                <p><span class="text-slate-500">Karya Kalimat Bermajas:</span> <span id="rep-creation" class="font-semibold text-emerald-800">-</span></p>
+                            </div>
+
+                            <div class="text-right text-xs text-slate-500 pt-2">
+                                <p>Kelumpang Barat, <span id="rep-date"></span></p>
+                                <p class="mt-6 font-bold text-slate-800">Muzakkir Munzir</p>
+                                <p>Guru Bahasa Indonesia</p>
+                            </div>
+                        </div>
+
+                        <button onclick="window.print()" class="w-full py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-display font-bold rounded-2xl btn-3d flex items-center justify-center gap-2 cursor-pointer no-print">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF Laporan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs sm:text-sm text-slate-500 no-print">
+            Media Pembelajaran Interaktif Bahasa Indonesia Kelas IX • <strong>SMP Negeri 1 Kelumpang Barat</strong> • Guru Pengampu: <strong>Muzakkir Munzir</strong>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA JAVASCRIPT INTERAKTIF                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =====================================================================
+           1. AUDIO SINTETIS (WEB AUDIO API - TANPA URL EKSTERNAL)
+           ===================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                    });
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                }
+            } catch (e) {
+                console.warn('Audio tidak tersedia:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high text-base' : 'fa-solid fa-volume-xmark text-base text-rose-300';
+            showToast(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'info');
+        }
+
+        /* =====================================================================
+           2. SISTEM NOTIFIKASI TOAST & STATE SISWA
+           ===================================================================== */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-400',
+                error: 'bg-rose-600 text-white border-rose-400',
+                warning: 'bg-amber-500 text-slate-950 border-amber-300',
+                info: 'bg-brand-800 text-white border-indigo-500'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border ${colors[type] || colors.info} flex items-center gap-2.5 text-sm font-bold animate-pop max-w-sm`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        const appState = {
+            studentName: '',
+            studentAbsent: '',
+            points: 0,
+            gameTotalScore: 0,
+            quizScore: null,
+            completedMiniQuizzes: {},
+            reflection: {
+                mood: 'Belum dipilih',
+                checks: [],
+                favorite: '-',
+                creation: '-'
+            }
+        };
+
+        function addPoints(pts) {
+            appState.points += pts;
+            document.getElementById('header-points').textContent = appState.points;
+            document.getElementById('rep-points').textContent = appState.points;
+        }
+
+        /* =====================================================================
+           3. LOGIN & NAVIGASI HALAMAN
+           ===================================================================== */
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const absentInput = document.getElementById('student-absent').value.trim();
+
+            if (!nameInput || nameInput.length < 2) {
+                playTone('wrong');
+                showToast('Mohon masukkan nama lengkap siswa dengan benar!', 'error');
+                return;
+            }
+            if (!absentInput || isNaN(absentInput) || Number(absentInput) <= 0) {
+                playTone('wrong');
+                showToast('Mohon masukkan nomor absen yang valid (angka > 0)!', 'error');
+                return;
+            }
+
+            playTone('correct');
+            appState.studentName = nameInput;
+            appState.studentAbsent = absentInput;
+
+            // Update UI Header & Laporan
+            document.getElementById('header-student-name').textContent = nameInput;
+            document.getElementById('header-student-absent').textContent = absentInput;
+            document.getElementById('header-avatar').textContent = nameInput.charAt(0).toUpperCase();
+            document.getElementById('rep-name').textContent = nameInput;
+            document.getElementById('rep-absent').textContent = absentInput;
+            document.getElementById('p1-name-input').value = nameInput;
+
+            const today = new Date();
+            document.getElementById('rep-date').textContent = today.toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('flex');
+
+            showToast(`Selamat datang, ${nameInput} (Absen ${absentInput})!`, 'success');
+        });
+
+        function logoutStudent() {
+            playTone('click');
+            exitMiniGame();
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('flex');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-absent').value = '';
+            showToast('Silakan masukkan identitas siswa berikutnya.', 'info');
+        }
+
+        function switchTab(tabName) {
+            playTone('click');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-amber-400 text-brand-950 shadow';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-indigo-100 hover:bg-indigo-700/60';
+                }
+            });
+
+            if (tabName !== 'game') {
+                exitMiniGame();
+            }
+        }
+
+        /* =====================================================================
+           4. DATA & INTERAKSI MATERI GAYA BAHASA (MAJAS)
+           ===================================================================== */
+        const majasData = {
+            perbandingan: {
+                title: 'Majas Perbandingan',
+                color: 'indigo',
+                items: [
+                    {
+                        name: 'Personifikasi',
+                        badge: 'Benda Mati Seolah Hidup',
+                        emoji: '🌬️🍃',
+                        desc: 'Gaya bahasa yang melekatkan sifat-sifat insani (manusia) pada benda mati, tumbuhan, atau hewan sehingga seolah-olah dapat berbuat seperti manusia.',
+                        ciri: 'Menggunakan kata kerja perilaku manusia (menari, berbisik, tersenyum, merangkak).',
+                        contoh: '“Angin sore <strong>berbisik lembut</strong> membelai dedaunan kelapa di pesisir Kelumpang Barat.”'
+                    },
+                    {
+                        name: 'Metafora',
+                        badge: 'Perbandingan Langsung',
+                        emoji: '☀️👑',
+                        desc: 'Pemakaian kata atau kelompok kata bukan dengan arti yang sebenarnya, melainkan sebagai lukisan yang berdasarkan persamaan atau perbandingan secara langsung.',
+                        ciri: 'Tidak menggunakan kata hubung pembanding (seperti, bagai, laksana).',
+                        contoh: '“<strong>Raja siang</strong> mulai menampakkan sinarnya di ufuk timur.” (Raja siang = matahari).'
+                    },
+                    {
+                        name: 'Simile (Perumpamaan)',
+                        badge: 'Perbandingan Eksplisit',
+                        emoji: '👯✨',
+                        desc: 'Perbandingan dua hal yang pada hakikatnya berlainan, tetapi sengaja dianggap sama dengan menggunakan kata penghubung pembanding secara eksplisit.',
+                        ciri: 'Menggunakan kata: <em>seperti, bagai, bagaikan, laksana, bak, ibarat</em>.',
+                        contoh: '“Wajah kedua anak kembar itu tampak mirip <strong>bagaikan pinang dibelah dua</strong>.”'
+                    }
+                ],
+                quiz: {
+                    question: '“Pena itu menari-nari dengan lincah di atas kertas putih milik Rina.” Kalimat tersebut menggunakan majas...',
+                    options: ['Metafora', 'Personifikasi', 'Simile', 'Hiperbola'],
+                    answer: 1,
+                    explanation: 'Tepat! Kata "menari-nari" merupakan sifat manusia yang dilekatkan pada benda mati (pena), sehingga disebut majas Personifikasi.'
+                }
+            },
+            pertentangan: {
+                title: 'Majas Pertentangan',
+                color: 'rose',
+                items: [
+                    {
+                        name: 'Hiperbola',
+                        badge: 'Melebih-lebihkan',
+                        emoji: '🏔️📚',
+                        desc: 'Gaya bahasa yang mengandung pernyataan yang berlebih-lebihan jumlahnya, ukurannya, atau sifatnya dengan maksud memberi penekanan pada suatu pernyataan.',
+                        ciri: 'Makna melampaui batas kewajaran atau kenyataan logis.',
+                        contoh: '“Tumpukan tugas sekolah di mejaku sudah <strong>setinggi gunung</strong>.”'
+                    },
+                    {
+                        name: 'Litotes',
+                        badge: 'Merendahkan Diri',
+                        emoji: '🛖🍵',
+                        desc: 'Gaya bahasa yang melukiskan keadaan dengan kata-kata yang berlawanan artinya dengan kenyataan yang sebenarnya guna merendahkan diri.',
+                        ciri: 'Sering digunakan sebagai bentuk kesopanan atau kerendahan hati tuan rumah.',
+                        contoh: '“Silakan mampir ke <strong>gubuk reot</strong> kami yang sederhana ini.” (Padahal rumahnya mewah).'
+                    },
+                    {
+                        name: 'Paradoks',
+                        badge: 'Pertentangan Batin/Situasi',
+                        emoji: '🏙️😔',
+                        desc: 'Gaya bahasa yang mengandung pertentangan yang nyata dengan fakta-fakta yang ada, namun mengandung kebenaran secara batiniah.',
+                        ciri: 'Mempertentangkan dua situasi berlawanan dalam satu kalimat utuh.',
+                        contoh: '“Ia merasa sangat <strong>kesepian di tengah keramaian</strong> kota besar itu.”'
+                    }
+                ],
+                quiz: {
+                    question: '“Terimalah bingkisan yang tidak seberapa ini sebagai tanda terima kasih kami.” Kalimat tersebut mengandung majas...',
+                    options: ['Hiperbola', 'Paradoks', 'Litotes', 'Ironi'],
+                    answer: 2,
+                    explanation: 'Benar! Ungkapan "tidak seberapa" dipakai untuk merendahkan diri secara santun, merupakan ciri majas Litotes.'
+                }
+            },
+            sindiran: {
+                title: 'Majas Sindiran',
+                color: 'amber',
+                items: [
+                    {
+                        name: 'Ironi',
+                        badge: 'Sindiran Halus (Kebalikan)',
+                        emoji: '⏰😏',
+                        desc: 'Gaya bahasa sindiran yang menyatakan makna yang bertentangan dengan maksud sebenarnya, sering kali berupa pujian yang justru bermakna ejekan halus.',
+                        ciri: 'Menggunakan kata-kata manis/pujian untuk menyindir kesalahan.',
+                        contoh: '“<strong>Rapi sekali</strong> tulisanmu sampai-sampai tidak ada satu pun yang bisa membacanya.”'
+                    },
+                    {
+                        name: 'Sinisme',
+                        badge: 'Sindiran Kasar Secara Langsung',
+                        emoji: '😒💬',
+                        desc: 'Gaya bahasa sindiran yang berbentuk kesangsian yang mengandung ejekan terhadap keikhlasan dan ketulusan hati, disampaikan lebih langsung daripada ironi.',
+                        ciri: 'Bernada kurang ramah, ketus, namun belum sekasar sarkasme.',
+                        contoh: '“Percuma saja kamu sekolah tinggi-tinggi kalau membuang sampah saja masih sembarangan.”'
+                    },
+                    {
+                        name: 'Sarkasme',
+                        badge: 'Sindiran Sangat Kasar',
+                        emoji: '💢🗣️',
+                        desc: 'Gaya bahasa sindiran yang paling kasar dan menyakitkan hati, sering kali menggunakan kata-kata yang tidak santun (sebaiknya dihindari dalam pergaulan).',
+                        ciri: 'Langsung menyerang pribadi dengan kata-kata pedas/kasar.',
+                        contoh: '“Dasar otak udang, soal semudah ini saja kamu tidak bisa mengerjakannya!”'
+                    }
+                ],
+                quiz: {
+                    question: '“Wah, pagi sekali kamu datang! Pukul sembilan baru sampai di gerbang sekolah.” Sindiran halus tersebut termasuk majas...',
+                    options: ['Ironi', 'Sarkasme', 'Pleonasme', 'Metafora'],
+                    answer: 0,
+                    explanation: 'Tepat sekali! Memuji "pagi sekali" padahal datang terlambat pukul 09.00 adalah contoh majas Ironi.'
+                }
+            },
+            penegasan: {
+                title: 'Majas Penegasan',
+                color: 'emerald',
+                items: [
+                    {
+                        name: 'Pleonasme',
+                        badge: 'Penegasan Kata Berlebih',
+                        emoji: '⬆️🪜',
+                        desc: 'Pemakaian kata yang mubazir (berlebihan) yang sebenarnya tidak perlu karena artinya sudah terkandung pada kata sebelumnya, bertujuan mempertegas.',
+                        ciri: 'Terdapat dua kata yang maknanya bertumpuk.',
+                        contoh: '“Para siswa diminta segera <strong>naik ke atas</strong> panggung aula sekolah.”'
+                    },
+                    {
+                        name: 'Repetisi',
+                        badge: 'Pengulangan Kata Kunci',
+                        emoji: '🔁📢',
+                        desc: 'Gaya bahasa penegasan yang mengulang kata, frasa, atau klausa yang sama dalam suatu kalimat atau paragraf untuk menekankan pentingnya gagasan.',
+                        ciri: 'Kata yang sama diulang beberapa kali dalam satu rangkaian.',
+                        contoh: '“<strong>Belajar, belajar, dan terus belajar</strong> adalah kunci meraih cita-cita.”'
+                    },
+                    {
+                        name: 'Klimaks',
+                        badge: 'Urutan Meningkat',
+                        emoji: '📈🏆',
+                        desc: 'Gaya bahasa yang menyatakan beberapa hal berturut-turut yang makin lama makin meningkat kepentingannya atau intensitasnya.',
+                        ciri: 'Disusun dari tingkatan terendah menuju tingkatan tertinggi.',
+                        contoh: '“Mulai dari <strong>anak-anak, remaja, hingga orang tua</strong> turut memeriahkan lomba HUT RI.”'
+                    }
+                ],
+                quiz: {
+                    question: '“Semua peserta upacara diharapkan maju ke depan lapangan.” Penggunaan frasa "maju ke depan" termasuk majas...',
+                    options: ['Repetisi', 'Klimaks', 'Pleonasme', 'Litotes'],
+                    answer: 2,
+                    explanation: 'Benar! Kata "maju" sudah bermakna bergerak ke depan, sehingga "maju ke depan" disebut majas Pleonasme.'
+                }
+            }
+        };
+
+        let currentMajasCat = 'perbandingan';
+
+        function selectMajasCategory(catKey) {
+            playTone('click');
+            currentMajasCat = catKey;
+            const data = majasData[catKey];
+
+            // Update style tombol kategori
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === catKey) {
+                    btn.className = 'cat-btn p-4 rounded-3xl border-2 border-indigo-600 bg-indigo-600 text-white font-display font-bold text-base sm:text-lg shadow-md flex items-center justify-center gap-2.5 transition cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn p-4 rounded-3xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 font-display font-bold text-base sm:text-lg shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer';
+                }
+            });
+
+            // Render kartu majas
+            const container = document.getElementById('majas-cards-container');
+            container.innerHTML = data.items.map((item, idx) => `
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/90 hover:shadow-xl transition flex flex-col justify-between animate-pop" style="animation-delay: ${idx * 60}ms">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-brand-700 border border-indigo-100">
+                                ${item.badge}
+                            </span>
+                            <span class="text-2xl">${item.emoji}</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">${item.name}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">${item.desc}</p>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 mb-3">
+                            <strong class="text-slate-800">Ciri Utama:</strong> ${item.ciri}
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/90 border-l-4 border-amber-400 p-3.5 rounded-r-2xl text-sm text-slate-800">
+                        <p class="text-[11px] font-extrabold uppercase text-amber-700 mb-1">Contoh Kalimat:</p>
+                        <p class="italic leading-relaxed">${item.contoh}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Mini Quiz
+            document.getElementById('mini-quiz-title').textContent = `Uji Pemahaman: ${data.title}`;
+            const quizBody = document.getElementById('mini-quiz-body');
+            quizBody.innerHTML = `
+                <p class="text-base sm:text-lg font-medium text-indigo-100">${data.quiz.question}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                    ${data.quiz.options.map((opt, idx) => `
+                        <button onclick="answerMiniQuiz('${catKey}', ${idx}, this)" class="mini-opt-btn p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-left font-bold text-sm sm:text-base transition cursor-pointer flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center text-xs font-extrabold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="mini-quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+            `;
+        }
+
+        function answerMiniQuiz(catKey, selectedIdx, btnEl) {
+            const quiz = majasData[catKey].quiz;
+            const fb = document.getElementById('mini-quiz-feedback');
+            const allBtns = document.querySelectorAll('.mini-opt-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === quiz.answer) {
+                playTone('correct');
+                btnEl.classList.remove('bg-white/10');
+                btnEl.classList.add('bg-emerald-600', 'border-emerald-300');
+                fb.className = 'p-4 rounded-2xl text-sm font-medium bg-emerald-900/70 border border-emerald-400 text-emerald-100 animate-pop';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${quiz.explanation}`;
+                if (!appState.completedMiniQuizzes[catKey]) {
+                    appState.completedMiniQuizzes[catKey] = true;
+                    addPoints(15);
+                    showToast('+15 Poin Pemahaman Materi!', 'success');
+                }
+            } else {
+                playTone('wrong');
+                btnEl.classList.remove('bg-white/10');
+                btnEl.classList.add('bg-rose-600', 'border-rose-300');
+                allBtns[quiz.answer].classList.add('bg-emerald-600', 'border-emerald-300');
+                fb.className = 'p-4 rounded-2xl text-sm font-medium bg-rose-900/70 border border-rose-400 text-rose-100 animate-pop';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-300 mr-1.5"></i> Kurang tepat. ${quiz.explanation}`;
+            }
+        }
+
+        /* =====================================================================
+           5. GAME EDUKASI (MODE 1 PEMAIN & 2 PEMAIN SPLIT-SCREEN PID)
+           ===================================================================== */
+        let gamePlayerCount = 1;
+        let activeGameType = null;
+        let gameTimerInterval = null;
+        let currentRound = 0;
+        const totalRounds = 5;
+        let p1Score = 0;
+        let p2Score = 0;
+        let roundLocked = false;
+
+        // Bank Soal Game
+        const fastTapBank = [
+            { q: '“Nyiur melambai-lambai di tepi pantai.”', ans: 'Personifikasi', opts: ['Personifikasi', 'Metafora', 'Hiperbola', 'Ironi'] },
+            { q: '“Suaranya menggelegar membelah angkasa.”', ans: 'Hiperbola', opts: ['Litotes', 'Hiperbola', 'Simile', 'Pleonasme'] },
+            { q: '“Dewi malam mulai keluar dari balik awan.”', ans: 'Metafora', opts: ['Metafora', 'Sarkasme', 'Repetisi', 'Paradoks'] },
+            { q: '“Mampirlah ke gubuk sederhana kami ini.”', ans: 'Litotes', opts: ['Hiperbola', 'Litotes', 'Ironi', 'Simile'] },
+            { q: '“Wajahnya pucat bagaikan kapas tertiup angin.”', ans: 'Simile', opts: ['Metafora', 'Personifikasi', 'Simile', 'Pleonasme'] },
+            { q: '“Harum sekali baumu, sampai teman di sebelahmu menutup hidung.”', ans: 'Ironi', opts: ['Ironi', 'Litotes', 'Repetisi', 'Metafora'] },
+            { q: '“Segera turun ke bawah sebelum hujan deras!”', ans: 'Pleonasme', opts: ['Repetisi', 'Pleonasme', 'Paradoks', 'Hiperbola'] }
+        ];
+
+        const imageQuizBank = [
+            {
+                clue: '“Sang Surya tersenyum ramah menyapa siswa SMPN 1 Kelumpang Barat.”',
+                targetMajas: 'Personifikasi',
+                cards: [
+                    { label: 'Matahari Tersenyum', sub: 'Benda alam bersikap seperti manusia', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><circle cx="50" cy="50" r="26" fill="#FBBF24"/><circle cx="42" cy="45" r="3" fill="#1E293B"/><circle cx="58" cy="45" r="3" fill="#1E293B"/><path d="M40 56 Q50 65 60 56" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/><g stroke="#F59E0B" stroke-width="4" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="90"/><line x1="10" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="90" y2="50"/></g></svg>`, correct: true },
+                    { label: 'Tumpukan Buku Gunung', sub: 'Melebih-lebihkan ukuran', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,15 15,85 85,85" fill="#6366F1"/><rect x="30" y="72" width="40" height="8" rx="2" fill="#F8FAFC"/><rect x="34" y="62" width="32" height="8" rx="2" fill="#FDE68A"/></svg>`, correct: false },
+                    { label: 'Gubuk Kecil Sederhana', sub: 'Merendahkan diri', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,22 20,52 80,52" fill="#B45309"/><rect x="28" y="52" width="44" height="32" fill="#D97706"/><rect x="44" y="64" width="12" height="20" fill="#451A03"/></svg>`, correct: false }
+                ]
+            },
+            {
+                clue: '“Air matanya mengalir deras membanjiri seluruh ruangan kelas.”',
+                targetMajas: 'Hiperbola',
+                cards: [
+                    { label: 'Banjir Air Mata', sub: 'Pernyataan berlebih-lebihan', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><path d="M50 18 C50 18 26 48 26 65 A24 24 0 0 0 74 65 C74 48 50 18 50 18 Z" fill="#3B82F6"/><path d="M12 82 Q30 74 50 82 T88 82" stroke="#1D4ED8" stroke-width="5" fill="none"/></svg>`, correct: true },
+                    { label: 'Bintang Kelas', sub: 'Perbandingan langsung', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,14 61,38 88,41 68,59 73,85 50,72 27,85 32,59 12,41 39,38" fill="#F59E0B"/></svg>`, correct: false },
+                    { label: 'Jam Terlambat', sub: 'Sindiran halus', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><circle cx="50" cy="50" r="34" fill="#F8FAFC" stroke="#EF4444" stroke-width="5"/><line x1="50" y1="50" x2="50" y2="28" stroke="#1E293B" stroke-width="4"/><line x1="50" y1="50" x2="68" y2="50" stroke="#EF4444" stroke-width="4"/></svg>`, correct: false }
+                ]
+            },
+            {
+                clue: '“Rani dijuluki kutu buku karena selalu membaca di perpustakaan.”',
+                targetMajas: 'Metafora',
+                cards: [
+                    { label: 'Buku & Kacamata', sub: 'Kiasan gemar membaca', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><rect x="20" y="32" width="60" height="44" rx="6" fill="#4F46E5"/><line x1="50" y1="32" x2="50" y2="76" stroke="#E0E7FF" stroke-width="3"/><circle cx="38" cy="24" r="9" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="62" cy="24" r="9" fill="none" stroke="#F59E0B" stroke-width="3"/></svg>`, correct: true },
+                    { label: 'Bulan Mengintip', sub: 'Personifikasi malam', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><path d="M62 20 A30 30 0 1 0 80 68 A24 24 0 1 1 62 20 Z" fill="#FBBF24"/></svg>`, correct: false },
+                    { label: 'Petir Menyambar', sub: 'Suara menggelegar', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="56,14 26,54 48,54 40,86 74,44 52,44" fill="#FACC15"/></svg>`, correct: false }
+                ]
+            },
+            {
+                clue: '“Ombak laut berlarian mengejar langkah kaki di tepi pantai.”',
+                targetMajas: 'Personifikasi',
+                cards: [
+                    { label: 'Ombak Berlari', sub: 'Gelombang seolah hidup', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><path d="M12 60 Q28 35 45 55 T85 45 L85 80 L12 80 Z" fill="#0EA5E9"/><circle cx="34" cy="52" r="3" fill="#FFF"/></svg>`, correct: true },
+                    { label: 'Singa Panggung', sub: 'Metafora pemberani', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><circle cx="50" cy="50" r="30" fill="#D97706"/><circle cx="50" cy="50" r="20" fill="#FBBF24"/></svg>`, correct: false },
+                    { label: 'Gubuk Tua', sub: 'Litotes merendah', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,25 22,55 78,55" fill="#78350F"/><rect x="30" y="55" width="40" height="28" fill="#92400E"/></svg>`, correct: false }
+                ]
+            },
+            {
+                clue: '“Silakan cicipi hidangan alakadarnya dari dapur kecil kami.”',
+                targetMajas: 'Litotes',
+                cards: [
+                    { label: 'Secangkir Teh Sederhana', sub: 'Ungkapan merendahkan diri', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><rect x="28" y="42" width="38" height="32" rx="6" fill="#10B981"/><path d="M66 48 H74 A6 6 0 0 1 74 64 H66" fill="none" stroke="#059669" stroke-width="4"/><line x1="22" y1="76" x2="74" y2="76" stroke="#334155" stroke-width="4"/></svg>`, correct: true },
+                    { label: 'Roket Meluncur', sub: 'Kecepatan hiperbola', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,15 35,65 65,65" fill="#EF4444"/><polygon points="40,65 50,86 60,65" fill="#F59E0B"/></svg>`, correct: false },
+                    { label: 'Bunga Tersipu', sub: 'Personifikasi taman', svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><circle cx="50" cy="44" r="18" fill="#EC4899"/><line x1="50" y1="62" x2="50" y2="88" stroke="#16A34A" stroke-width="5"/></svg>`, correct: false }
+                ]
+            }
+        ];
+
+        const puzzleBank = [
+            { hint: 'Susun kalimat Majas Personifikasi:', words: ['Daun', 'kelapa', 'melambai', 'memanggil', 'angin'] },
+            { hint: 'Susun kalimat Majas Metafora:', words: ['Ibu', 'adalah', 'pelita', 'dalam', 'hidupku'] },
+            { hint: 'Susun kalimat Majas Simile:', words: ['Semangatnya', 'membara', 'bagaikan', 'api', 'unggun'] },
+            { hint: 'Susun kalimat Majas Hiperbola:', words: ['Suaranya', 'menggelegar', 'mengguncang', 'seluruh', 'gedung'] },
+            { hint: 'Susun kalimat Majas Repetisi:', words: ['Maju,', 'maju,', 'dan', 'teruslah', 'maju!'] }
+        ];
+
+        function setGamePlayers(count) {
+            playTone('click');
+            gamePlayerCount = count;
+            const btn1 = document.getElementById('btn-mode-1p');
+            const btn2 = document.getElementById('btn-mode-2p');
+            const p2Setup = document.getElementById('player2-setup');
+
+            if (count === 1) {
+                btn1.className = 'px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-amber-400 text-brand-950 shadow-lg';
+                btn2.className = 'px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-white hover:bg-white/10';
+                p2Setup.classList.add('hidden');
+            } else {
+                btn2.className = 'px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-amber-400 text-brand-950 shadow-lg';
+                btn1.className = 'px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer text-white hover:bg-white/10';
+                p2Setup.classList.remove('hidden');
+            }
+        }
+
+        function startMiniGame(type) {
+            playTone('click');
+            activeGameType = type;
+            currentRound = 0;
+            p1Score = 0;
+            p2Score = 0;
+
+            document.getElementById('game-lobby').classList.add('hidden');
+            document.getElementById('game-arena').classList.remove('hidden');
+
+            const titles = {
+                'adu-cepat': 'Adu Cepat Majas',
+                'pilihan-gambar': 'Pilihan Gambar Kias',
+                'susun-puzzle': 'Susun Puzzle Kalimat Bermajas'
+            };
+            document.getElementById('arena-game-title').textContent = `${titles[type]} (${gamePlayerCount} Pemain)`;
+
+            nextGameRound();
+        }
+
+        function exitMiniGame() {
+            clearInterval(gameTimerInterval);
+            activeGameType = null;
+            document.getElementById('game-arena').classList.add('hidden');
+            document.getElementById('game-lobby').classList.remove('hidden');
+        }
+
+        function startRoundTimer(seconds, onTimeout) {
+            clearInterval(gameTimerInterval);
+            let timeLeft = seconds;
+            const timerEl = document.getElementById('arena-timer');
+            timerEl.textContent = timeLeft;
+
+            gameTimerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimerInterval);
+                    onTimeout();
+                }
+            }, 1000);
+        }
+
+        function nextGameRound() {
+            clearInterval(gameTimerInterval);
+            if (currentRound >= totalRounds) {
+                finishMiniGame();
+                return;
+            }
+            currentRound++;
+            roundLocked = false;
+            document.getElementById('arena-round').textContent = `${currentRound} / ${totalRounds}`;
+
+            if (activeGameType === 'adu-cepat') renderAduCepatRound();
+            else if (activeGameType === 'pilihan-gambar') renderPilihanGambarRound();
+            else if (activeGameType === 'susun-puzzle') renderSusunPuzzleRound();
+        }
+
+        /* --- GAME 1: ADU CEPAT MAJAS (1P & 2P SPLIT-SCREEN PID) --- */
+        function renderAduCepatRound() {
+            const item = fastTapBank[(currentRound - 1) % fastTapBank.length];
+            const p1Name = document.getElementById('p1-name-input').value || 'Pemain 1';
+            const p2Name = document.getElementById('p2-name-input').value || 'Pemain 2';
+            const board = document.getElementById('arena-board');
+
+            if (gamePlayerCount === 1) {
+                board.innerHTML = `
+                    <div class="text-center space-y-4 my-auto max-w-3xl mx-auto w-full">
+                        <div class="inline-block bg-blue-100 text-blue-800 font-bold px-4 py-1.5 rounded-full text-sm">
+                            Skor Kamu: <span class="font-extrabold">${p1Score}</span>
+                        </div>
+                        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-indigo-100">
+                            <p class="text-xs uppercase font-bold text-slate-400 mb-2">Tentukan jenis majas kalimat berikut:</p>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-slate-800">${item.q}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            ${item.opts.map(opt => `
+                                <button onclick="handleFastTapAnswer(1, '${opt}', '${item.ans}')" class="p-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-display text-xl font-bold btn-3d cursor-pointer">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                // MODE 2 PEMAIN SPLIT-SCREEN LAYAR PID
+                board.innerHTML = `
+                    <div class="space-y-4">
+                        <!-- Soal di Tengah Atas agar mudah dibaca kedua sisi -->
+                        <div class="bg-white p-5 rounded-3xl shadow-md border-2 border-amber-300 text-center">
+                            <p class="text-xs font-extrabold uppercase text-amber-600 mb-1">Rebutan Layar Sentuh PID! Sentuh Jawaban Benar Tercepat!</p>
+                            <p class="font-display text-xl sm:text-3xl font-bold text-slate-900">${item.q}</p>
+                        </div>
+
+                        <!-- Dua Zona Sentuh: Kiri (P1) & Kanan (P2) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Zona Pemain 1 -->
+                            <div class="bg-blue-50 border-2 border-blue-300 rounded-3xl p-4 space-y-3">
+                                <div class="flex justify-between items-center border-b border-blue-200 pb-2">
+                                    <span class="font-display font-bold text-blue-800 text-lg"><i class="fa-solid fa-hand-pointer mr-1"></i> ${p1Name}</span>
+                                    <span class="bg-blue-600 text-white px-3 py-1 rounded-xl font-bold text-sm">Skor: ${p1Score}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    ${item.opts.map(opt => `
+                                        <button onclick="handleFastTapAnswer(1, '${opt}', '${item.ans}')" class="p-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display text-base sm:text-lg font-bold btn-3d cursor-pointer">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Zona Pemain 2 -->
+                            <div class="bg-rose-50 border-2 border-rose-300 rounded-3xl p-4 space-y-3">
+                                <div class="flex justify-between items-center border-b border-rose-200 pb-2">
+                                    <span class="font-display font-bold text-rose-800 text-lg"><i class="fa-solid fa-hand-pointer mr-1"></i> ${p2Name}</span>
+                                    <span class="bg-rose-600 text-white px-3 py-1 rounded-xl font-bold text-sm">Skor: ${p2Score}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    ${item.opts.map(opt => `
+                                        <button onclick="handleFastTapAnswer(2, '${opt}', '${item.ans}')" class="p-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-display text-base sm:text-lg font-bold btn-3d cursor-pointer">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            startRoundTimer(12, () => {
+                if (!roundLocked) {
+                    roundLocked = true;
+                    showToast(`Waktu habis! Jawaban yang benar: ${item.ans}`, 'warning');
+                    setTimeout(nextGameRound, 1300);
+                }
+            });
+        }
+
+        function handleFastTapAnswer(player, chosen, correct) {
+            if (roundLocked) return;
+            const pName = player === 1 ? (document.getElementById('p1-name-input').value || 'Pemain 1') : (document.getElementById('p2-name-input').value || 'Pemain 2');
+
+            if (chosen === correct) {
+                roundLocked = true;
+                clearInterval(gameTimerInterval);
+                playTone('correct');
+                if (player === 1) p1Score += 20;
+                else p2Score += 20;
+                showToast(`${pName} menjawab benar (+20)! Majas: ${correct}`, 'success');
+                setTimeout(nextGameRound, 1100);
+            } else {
+                playTone('wrong');
+                if (player === 1) p1Score = Math.max(0, p1Score - 5);
+                else p2Score = Math.max(0, p2Score - 5);
+                showToast(`${pName} kurang tepat (-5)!`, 'error');
+            }
+        }
+
+        /* --- GAME 2: PILIHAN GAMBAR KIAS (1P & 2P BERGANTIAN / DUEL) --- */
+        function renderPilihanGambarRound() {
+            const item = imageQuizBank[(currentRound - 1) % imageQuizBank.length];
+            const activeTurnPlayer = gamePlayerCount === 2 ? (currentRound % 2 === 1 ? 1 : 2) : 1;
+            const p1Name = document.getElementById('p1-name-input').value || 'Pemain 1';
+            const p2Name = document.getElementById('p2-name-input').value || 'Pemain 2';
+            const turnLabel = gamePlayerCount === 2
+                ? `Giliran: ${activeTurnPlayer === 1 ? p1Name + ' (Biru)' : p2Name + ' (Merah)'}`
+                : `Skor Kamu: ${p1Score}`;
+
+            const board = document.getElementById('arena-board');
+            board.innerHTML = `
+                <div class="space-y-5 my-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-4 py-1.5 rounded-full text-sm font-extrabold ${activeTurnPlayer === 1 ? 'bg-blue-600 text-white' : 'bg-rose-600 text-white'}">
+                            ${turnLabel}
+                        </span>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl">
+                            Petunjuk Majas: ${item.targetMajas}
+                        </span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-3xl shadow border border-slate-200 text-center">
+                        <p class="font-display text-xl sm:text-2xl font-bold text-slate-800">${item.clue}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        ${item.cards.map((card, idx) => `
+                            <button onclick="handleImageChoice(${activeTurnPlayer}, ${card.correct})" class="bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-500 p-5 rounded-3xl shadow-md transition text-center space-y-2 btn-3d cursor-pointer">
+                                <div class="py-2">${card.svg}</div>
+                                <h4 class="font-display text-lg font-bold text-slate-800">${card.label}</h4>
+                                <p class="text-xs text-slate-500">${card.sub}</p>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            startRoundTimer(15, () => {
+                if (!roundLocked) {
+                    roundLocked = true;
+                    showToast('Waktu habis! Lanjut ke ronde berikutnya.', 'warning');
+                    setTimeout(nextGameRound, 1200);
+                }
+            });
+        }
+
+        function handleImageChoice(player, isCorrect) {
+            if (roundLocked) return;
+            roundLocked = true;
+            clearInterval(gameTimerInterval);
+
+            if (isCorrect) {
+                playTone('correct');
+                if (player === 1) p1Score += 20;
+                else p2Score += 20;
+                showToast('Pilihan gambar tepat! (+20 Poin)', 'success');
+            } else {
+                playTone('wrong');
+                showToast('Gambar belum sesuai dengan kiasan kalimat.', 'error');
+            }
+            setTimeout(nextGameRound, 1200);
+        }
+
+        /* --- GAME 3: SUSUN PUZZLE KALIMAT BERMAJAS (1P & 2P SPLIT-SCREEN) --- */
+        let p1BuiltWords = [];
+        let p2BuiltWords = [];
+
+        function renderSusunPuzzleRound() {
+            const item = puzzleBank[(currentRound - 1) % puzzleBank.length];
+            const shuffled1 = [...item.words].sort(() => Math.random() - 0.5);
+            const shuffled2 = [...item.words].sort(() => Math.random() - 0.5);
+            p1BuiltWords = [];
+            p2BuiltWords = [];
+
+            const p1Name = document.getElementById('p1-name-input').value || 'Pemain 1';
+            const p2Name = document.getElementById('p2-name-input').value || 'Pemain 2';
+            const board = document.getElementById('arena-board');
+
+            const buildPlayerZone = (pNum, pName, themeColor, wordsPool) => `
+                <div class="bg-${themeColor}-50 border-2 border-${themeColor}-300 rounded-3xl p-4 space-y-3 flex flex-col justify-between">
+                    <div class="flex justify-between items-center border-b border-${themeColor}-200 pb-2">
+                        <span class="font-display font-bold text-${themeColor}-800 text-lg">${pName}</span>
+                        <span class="bg-${themeColor}-600 text-white px-3 py-1 rounded-xl font-bold text-xs">Skor: ${pNum === 1 ? p1Score : p2Score}</span>
+                    </div>
+
+                    <!-- Area Hasil Susunan -->
+                    <div id="puzzle-target-${pNum}" class="min-h-[64px] bg-white border-2 border-dashed border-${themeColor}-300 rounded-2xl p-2.5 flex flex-wrap gap-2 items-center">
+                        <span class="text-xs text-slate-400 italic">Sentuh keping kata di bawah untuk menyusun kalimat...</span>
+                    </div>
+
+                    <!-- Kepingan Kata Acak -->
+                    <div id="puzzle-pool-${pNum}" class="flex flex-wrap gap-2 pt-1">
+                        ${wordsPool.map((w, i) => `
+                            <button type="button" id="p${pNum}-word-${i}" onclick="pickPuzzleWord(${pNum}, '${w.replace(/'/g, "\\'")}', 'p${pNum}-word-${i}')" class="px-3.5 py-2.5 rounded-xl bg-${themeColor}-600 text-white font-bold text-sm sm:text-base btn-3d cursor-pointer">
+                                ${w}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" onclick="resetPuzzleZone(${pNum})" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i> Ulangi
+                        </button>
+                        <button type="button" onclick="checkPuzzleZone(${pNum})" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm cursor-pointer">
+                            <i class="fa-solid fa-check"></i> Cek Susunan
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            board.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 text-center">
+                        <p class="text-xs font-extrabold uppercase text-emerald-600">${item.hint}</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Rangkai seluruh kata menjadi kalimat yang padu dan tepat!</p>
+                    </div>
+                    <div class="grid grid-cols-1 ${gamePlayerCount === 2 ? 'md:grid-cols-2' : 'max-w-2xl mx-auto w-full'} gap-4">
+                        ${buildPlayerZone(1, p1Name, 'blue', shuffled1)}
+                        ${gamePlayerCount === 2 ? buildPlayerZone(2, p2Name, 'rose', shuffled2) : ''}
+                    </div>
+                </div>
+            `;
+
+            startRoundTimer(25, () => {
+                if (!roundLocked) {
+                    roundLocked = true;
+                    showToast(`Waktu habis! Kalimat tepat: "${item.words.join(' ')}"`, 'warning');
+                    setTimeout(nextGameRound, 1500);
+                }
+            });
+        }
+
+        function pickPuzzleWord(pNum, word, btnId) {
+            if (roundLocked) return;
+            playTone('click');
+            const btn = document.getElementById(btnId);
+            if (!btn || btn.disabled) return;
+            btn.disabled = true;
+            btn.classList.add('opacity-30');
+
+            const arr = pNum === 1 ? p1BuiltWords : p2BuiltWords;
+            arr.push(word);
+
+            const targetEl = document.getElementById(`puzzle-target-${pNum}`);
+            targetEl.innerHTML = arr.map(w => `
+                <span class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-slate-900 font-bold text-sm animate-pop">${w}</span>
+            `).join('');
+        }
+
+        function resetPuzzleZone(pNum) {
+            playTone('click');
+            if (pNum === 1) p1BuiltWords = [];
+            else p2BuiltWords = [];
+
+            document.getElementById(`puzzle-target-${pNum}`).innerHTML = `<span class="text-xs text-slate-400 italic">Sentuh keping kata di bawah untuk menyusun kalimat...</span>`;
+            document.querySelectorAll(`#puzzle-pool-${pNum} button`).forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('opacity-30');
+            });
+        }
+
+        function checkPuzzleZone(pNum) {
+            if (roundLocked) return;
+            const item = puzzleBank[(currentRound - 1) % puzzleBank.length];
+            const built = (pNum === 1 ? p1BuiltWords : p2BuiltWords).join(' ');
+            const expected = item.words.join(' ');
+
+            if (built === expected) {
+                roundLocked = true;
+                clearInterval(gameTimerInterval);
+                playTone('correct');
+                if (pNum === 1) p1Score += 20;
+                else p2Score += 20;
+                showToast(`Susunan kalimat tepat! (+20 Poin)`, 'success');
+                setTimeout(nextGameRound, 1200);
+            } else {
+                playTone('wrong');
+                showToast('Urutan kata belum tepat, coba susun kembali!', 'error');
+                resetPuzzleZone(pNum);
+            }
+        }
+
+        function finishMiniGame() {
+            playTone('win');
+            const p1Name = document.getElementById('p1-name-input').value || 'Pemain 1';
+            const p2Name = document.getElementById('p2-name-input').value || 'Pemain 2';
+            const earned = Math.max(p1Score, p2Score);
+            appState.gameTotalScore += earned;
+            document.getElementById('rep-game-score').textContent = appState.gameTotalScore;
+            addPoints(earned);
+
+            let winnerText = `Skor Akhir ${p1Name}: ${p1Score} Poin!`;
+            if (gamePlayerCount === 2) {
+                if (p1Score > p2Score) winnerText = `🏆 Pemenang: ${p1Name} (${p1Score} vs ${p2Score})`;
+                else if (p2Score > p1Score) winnerText = `🏆 Pemenang: ${p2Name} (${p2Score} vs ${p1Score})`;
+                else winnerText = `🤝 Hasil Seri! (${p1Score} vs ${p2Score})`;
+            }
+
+            document.getElementById('arena-board').innerHTML = `
+                <div class="my-auto text-center max-w-lg mx-auto space-y-5 py-6 animate-pop">
+                    <div class="w-24 h-24 rounded-full bg-amber-400 text-brand-950 flex items-center justify-center text-5xl mx-auto shadow-xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-slate-900">Permainan Selesai!</h3>
+                    <p class="font-display text-xl font-bold text-brand-700 bg-indigo-50 border border-indigo-200 p-4 rounded-2xl">
+                        ${winnerText}
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="startMiniGame('${activeGameType}')" class="px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi
+                        </button>
+                        <button onclick="exitMiniGame()" class="px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                            Pilih Game Lain
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           6. SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+           ===================================================================== */
+        const pgQuestions = [
+            {
+                q: 'Bacalah kutipan berikut: “Mentari pagi tersenyum hangat menyapa para siswa yang berjalan menuju SMP Negeri 1 Kelumpang Barat.” Majas yang digunakan dalam kalimat tersebut adalah...',
+                opts: ['Metafora', 'Personifikasi', 'Hiperbola', 'Litotes'],
+                ans: 1,
+                exp: 'Kata "tersenyum hangat menyapa" memberikan sifat manusia kepada matahari (benda mati), sehingga termasuk majas Personifikasi.'
+            },
+            {
+                q: 'Kalimat berikut yang mengandung majas Metafora adalah...',
+                opts: [
+                    'Suaranya merdu bagaikan buluh perindu.',
+                    'Angin malam menusuk hingga ke tulang sumsum.',
+                    'Ia dikenal sebagai bintang kelas karena prestasinya yang gemilang.',
+                    'Silakan mampir ke gubuk reot kami kapan-kapan.'
+                ],
+                ans: 2,
+                exp: 'Frasa "bintang kelas" membandingkan siswa berprestasi dengan bintang secara langsung tanpa kata pembanding (Metafora).'
+            },
+            {
+                q: 'Perbedaan utama antara majas Simile (Perumpamaan) dan majas Metafora terletak pada...',
+                opts: [
+                    'Penggunaan kata penghubung pembanding seperti bagai, laksana, dan seperti pada Simile',
+                    'Simile hanya digunakan dalam puisi lama, sedangkan Metafora pada cerpen',
+                    'Metafora selalu menggunakan makna yang dilebih-lebihkan',
+                    'Simile bertujuan menyindir secara halus'
+                ],
+                ans: 0,
+                exp: 'Simile menggunakan kata pembanding eksplisit (seperti, bagai, laksana, bak), sedangkan Metafora membandingkan secara langsung.'
+            },
+            {
+                q: '“Tangisannya menyayat hati hingga air matanya membanjiri seluruh ruangan.” Majas yang terkandung dalam kalimat tersebut adalah...',
+                opts: ['Litotes', 'Ironi', 'Hiperbola', 'Pleonasme'],
+                ans: 2,
+                exp: 'Frasa "air matanya membanjiri seluruh ruangan" merupakan ungkapan yang berlebih-lebihan (Hiperbola).'
+            },
+            {
+                q: 'Ketika menjamu tamu di rumahnya yang megah, Pak Budi berkata, “Maaf, hanya hidangan sederhana ini yang dapat kami sajikan.” Ungkapan Pak Budi menggunakan majas...',
+                opts: ['Hiperbola', 'Litotes', 'Sarkasme', 'Klimaks'],
+                ans: 1,
+                exp: 'Litotes digunakan untuk merendahkan diri secara sopan meskipun kenyataannya jauh lebih baik.'
+            },
+            {
+                q: '“Bagus sekali tulisanmu, Nak, sampai-sampai Ibu harus memakai kaca pembesar untuk membacanya.” Kalimat tersebut mengandung majas sindiran jenis...',
+                opts: ['Ironi', 'Sarkasme', 'Paradoks', 'Repetisi'],
+                ans: 0,
+                exp: 'Memuji "bagus sekali" padahal maksudnya menyindir tulisan yang sulit dibaca adalah majas Ironi.'
+            },
+            {
+                q: 'Manakah di bawah ini yang merupakan contoh kalimat bermajas Pleonasme?',
+                opts: [
+                    'Ia merasa kesepian di tengah keramaian pesta.',
+                    'Para penumpang diharapkan segera turun ke bawah karena kapal sudah bersandar.',
+                    'Belajar, belajar, dan terus belajar demi masa depan.',
+                    'Wajahnya bersinar laksana bulan purnama.'
+                ],
+                ans: 1,
+                exp: 'Frasa "turun ke bawah" menggunakan kata yang berlebihan karena "turun" sudah pasti arahnya ke bawah (Pleonasme).'
+            },
+            {
+                q: '“Kita harus terus berjuang, berjuang, dan berjuang mempertahankan kelestarian lingkungan!” Pengulangan kata "berjuang" menunjukkan majas...',
+                opts: ['Repetisi', 'Paradoks', 'Metafora', 'Sinisme'],
+                ans: 0,
+                exp: 'Pengulangan kata kunci dalam satu kalimat untuk menegaskan maksud disebut majas Repetisi.'
+            },
+            {
+                q: '“Hatinya tetap terasa dingin membeku meskipun ia berada di tengah teriknya matahari siang.” Majas yang tepat untuk kalimat tersebut adalah...',
+                opts: ['Simile', 'Paradoks', 'Litotes', 'Pleonasme'],
+                ans: 1,
+                exp: 'Mempertentangkan dua kondisi berlawanan ("dingin membeku" dengan "teriknya matahari") dalam satu pernyataan adalah majas Paradoks.'
+            },
+            {
+                q: 'Mengapa majas Sarkasme sebaiknya dihindari dalam komunikasi sehari-hari di sekolah maupun masyarakat?',
+                opts: [
+                    'Karena maknanya terlalu sulit dipahami oleh pendengar',
+                    'Karena menggunakan kata-kata yang sangat kasar sehingga dapat menyakiti perasaan orang lain',
+                    'Karena hanya boleh digunakan oleh penyair terkenal',
+                    'Karena membuat kalimat menjadi terlalu panjang'
+                ],
+                ans: 1,
+                exp: 'Sarkasme adalah sindiran paling kasar yang dapat melukai perasaan dan merusak hubungan sosial.'
+            }
+        ];
+
+        const isianQuestions = [
+            {
+                q: '“Ombak di pantai berlarian saling berkejaran menuju bibir pantai.” Kalimat tersebut menggunakan majas ________.',
+                answers: ['personifikasi']
+            },
+            {
+                q: '“Harga kebutuhan pokok akhir-akhir ini melambung tinggi menembus awan.” Kalimat tersebut menggunakan majas ________.',
+                answers: ['hiperbola']
+            },
+            {
+                q: '“Wajah kedua saudara kembar itu tampak mirip bagaikan pinang dibelah dua.” Kalimat tersebut menggunakan majas ________.',
+                answers: ['simile', 'perumpamaan']
+            },
+            {
+                q: '“Terimalah pemberian kami yang tidak berharga ini sebagai kenang-kenangan.” Ungkapan merendahkan diri tersebut termasuk majas ________.',
+                answers: ['litotes']
+            },
+            {
+                q: '“Cepat sekali kamu datang ke sekolah! Bel tanda masuk sudah berbunyi tiga puluh menit yang lalu.” Sindiran halus tersebut termasuk majas ________.',
+                answers: ['ironi']
+            }
+        ];
+
+        function renderLatihan() {
+            const pgContainer = document.getElementById('pg-questions-container');
+            pgContainer.innerHTML = pgQuestions.map((item, idx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="pg-card-${idx}">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+                        <span class="inline-block bg-brand-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg mr-2">No. ${idx + 1}</span>
+                        ${item.q}
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        ${item.opts.map((opt, optIdx) => `
+                            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-brand-400 cursor-pointer transition text-sm">
+                                <input type="radio" name="pg-${idx}" value="${optIdx}" class="mt-0.5 w-4 h-4 accent-brand-600">
+                                <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="pg-exp-${idx}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+                </div>
+            `).join('');
+
+            const isianContainer = document.getElementById('isian-questions-container');
+            isianContainer.innerHTML = isianQuestions.map((item, idx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="isian-card-${idx}">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+                        <span class="inline-block bg-amber-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-lg mr-2">No. ${idx + 11}</span>
+                        ${item.q}
+                    </p>
+                    <input type="text" id="isian-input-${idx}" placeholder="Ketik jawaban nama majas di sini..."
+                        class="w-full sm:w-96 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-amber-500 outline-none bg-white font-bold text-slate-800 text-sm sm:text-base">
+                    <div id="isian-exp-${idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitLatihan() {
+            // Cek apakah semua soal sudah diisi
+            for (let i = 0; i < pgQuestions.length; i++) {
+                const selected = document.querySelector(`input[name="pg-${i}"]:checked`);
+                if (!selected) {
+                    playTone('wrong');
+                    showToast(`Soal Pilihan Ganda No. ${i + 1} belum dijawab!`, 'warning');
+                    document.getElementById(`pg-card-${i}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+            }
+            for (let j = 0; j < isianQuestions.length; j++) {
+                const val = document.getElementById(`isian-input-${j}`).value.trim();
+                if (!val) {
+                    playTone('wrong');
+                    showToast(`Soal Isian Singkat No. ${j + 11} belum diisi!`, 'warning');
+                    document.getElementById(`isian-card-${j}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+            }
+
+            let pgCorrectCount = 0;
+            pgQuestions.forEach((item, idx) => {
+                const selected = Number(document.querySelector(`input[name="pg-${idx}"]:checked`).value);
+                const expEl = document.getElementById(`pg-exp-${idx}`);
+                document.querySelectorAll(`input[name="pg-${idx}"]`).forEach(r => r.disabled = true);
+
+                if (selected === item.ans) {
+                    pgCorrectCount++;
+                    expEl.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900';
+                    expEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Benar!</strong> ${item.exp}`;
+                } else {
+                    expEl.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-300 text-rose-900';
+                    expEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>Kurang tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}</strong>. ${item.exp}`;
+                }
+            });
+
+            let isianCorrectCount = 0;
+            isianQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`isian-input-${idx}`);
+                const userAns = inputEl.value.trim().toLowerCase().replace(/^majas\s+/i, '');
+                const expEl = document.getElementById(`isian-exp-${idx}`);
+                inputEl.disabled = true;
+
+                const isMatch = item.answers.some(ans => userAns === ans || userAns.includes(ans));
+                if (isMatch) {
+                    isianCorrectCount++;
+                    expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900';
+                    expEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Tepat!</strong> Jawabannya adalah majas <strong>${item.answers[0].toUpperCase()}</strong>.`;
+                } else {
+                    expEl.className = 'p-3 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-300 text-rose-900';
+                    expEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>Kurang tepat.</strong> Kunci jawaban: majas <strong>${item.answers[0].toUpperCase()}</strong>.`;
+                }
+            });
+
+            // Bobot: PG 60 poin (6 poin/soal), Isian 40 poin (8 poin/soal) = 100
+            const totalScore = (pgCorrectCount * 6) + (isianCorrectCount * 8);
+            appState.quizScore = totalScore;
+
+            document.getElementById('quiz-final-score').textContent = totalScore;
+            document.getElementById('quiz-score-banner').classList.remove('hidden');
+            document.getElementById('rep-quiz-score').textContent = totalScore;
+            document.getElementById('btn-submit-latihan').classList.add('hidden');
+            document.getElementById('btn-reset-latihan').classList.remove('hidden');
+
+            addPoints(totalScore);
+            playTone('win');
+            showToast(`Latihan selesai! Nilai akhir kamu: ${totalScore}/100`, 'success');
+            document.getElementById('quiz-score-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetLatihan() {
+            playTone('click');
+            document.getElementById('quiz-score-banner').classList.add('hidden');
+            document.getElementById('btn-submit-latihan').classList.remove('hidden');
+            document.getElementById('btn-reset-latihan').classList.add('hidden');
+            renderLatihan();
+            showToast('Soal latihan telah diatur ulang.', 'info');
+        }
+
+        /* =====================================================================
+           7. REFLEKSI & LAPORAN HASIL BELAJAR
+           ===================================================================== */
+        let selectedMoodText = '';
+
+        function selectMood(mood) {
+            playTone('click');
+            selectedMoodText = mood;
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                if (btn.textContent.includes(mood.split(' ')[0])) {
+                    btn.className = 'mood-btn p-4 rounded-2xl border-2 border-brand-600 bg-indigo-50 text-center transition cursor-pointer shadow-sm';
+                } else {
+                    btn.className = 'mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-400 text-center transition cursor-pointer bg-slate-50';
+                }
+            });
+        }
+
+        function saveReflection() {
+            const fav = document.getElementById('ref-favorite').value.trim();
+            const creation = document.getElementById('ref-creation').value.trim();
+
+            if (!selectedMoodText) {
+                playTone('wrong');
+                showToast('Pilih terlebih dahulu emoji tingkat pemahamanmu!', 'warning');
+                return;
+            }
+            if (!creation) {
+                playTone('wrong');
+                showToast('Tuliskan 1 contoh kalimat bermajas karyamu sendiri!', 'warning');
+                return;
+            }
+
+            playTone('correct');
+            const checks = Array.from(document.querySelectorAll('.ref-check:checked')).map(c => c.value);
+
+            appState.reflection = {
+                mood: selectedMoodText,
+                checks: checks,
+                favorite: fav || '-',
+                creation: creation
+            };
+
+            document.getElementById('rep-mood').textContent = selectedMoodText;
+            document.getElementById('rep-fav').textContent = fav || '-';
+            document.getElementById('rep-creation').textContent = `"${creation}"`;
+
+            addPoints(20);
+            showToast('Refleksi berhasil disimpan ke Laporan Hasil Belajar! (+20 Poin)', 'success');
+        }
+
+        /* =====================================================================
+           INISIALISASI SAAT HALAMAN DIMUAT
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            selectMajasCategory('perbandingan');
+            renderLatihan();
+        });
+    </script>
+</body>
+</html>
